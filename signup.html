@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CareerVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md border border-gray-200">
+        
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-blue-700">CareerVerse</h1>
+            <p class="text-gray-500 text-sm">Join Pakistan's Professional Community</p>
+        </div>
+
+        <form id="signup-form" class="space-y-4">
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                <div class="relative">
+                    <i class="fa-solid fa-user absolute left-3 top-3 text-gray-400"></i>
+                    <input type="text" id="fullname" placeholder="Abdul Ghaffar" required 
+                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">CNIC Number</label>
+                <div class="relative">
+                    <i class="fa-solid fa-id-card absolute left-3 top-3 text-gray-400"></i>
+                    <input type="text" id="cnic" placeholder="42201-1234567-1" required 
+                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                <div class="relative">
+                    <i class="fa-solid fa-envelope absolute left-3 top-3 text-gray-400"></i>
+                    <input type="email" id="email" placeholder="you@example.com" required 
+                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                <div class="relative">
+                    <i class="fa-solid fa-lock absolute left-3 top-3 text-gray-400"></i>
+                    <input type="password" id="password" placeholder="••••••••" required 
+                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+            </div>
+
+            <div id="otp-section" class="hidden bg-blue-50 p-4 rounded-lg border border-blue-200">
+                <label class="block text-sm font-bold text-blue-800 mb-1">Enter OTP Code</label>
+                <p class="text-xs text-blue-600 mb-2">We sent a code to your email. (Try: 1234)</p>
+                <input type="text" id="otp-input" placeholder="Enter 4-digit OTP" 
+                    class="w-full px-4 py-2 border border-blue-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none tracking-widest text-center">
+            </div>
+
+            <button type="button" id="get-otp-btn" class="w-full bg-blue-700 text-white py-2.5 rounded-lg font-bold hover:bg-blue-800 transition shadow-md">
+                Get Verification Code
+            </button>
+
+            <button type="button" id="verify-btn" class="hidden w-full bg-green-600 text-white py-2.5 rounded-lg font-bold hover:bg-green-700 transition shadow-md">
+                Verify & Create Account
+            </button>
+
+        </form>
+
+        <div class="mt-6 text-center text-sm text-gray-500">
+            Already have an account? <a href="#" class="text-blue-700 font-semibold hover:underline">Log in</a>
+        </div>
+        
+        <div class="mt-8 text-center text-xs text-gray-400">
+            &copy; 2024 CareerVerse Pakistan
+        </div>
+    </div>
+
+    <script>
+        const getOtpBtn = document.getElementById('get-otp-btn');
+        const verifyBtn = document.getElementById('verify-btn');
+        const otpSection = document.getElementById('otp-section');
+        const fullNameInput = document.getElementById('fullname');
+
+        // Step 1: Click "Get OTP"
+        getOtpBtn.addEventListener('click', () => {
+            const name = fullNameInput.value;
+            const cnic = document.getElementById('cnic').value;
+            const email = document.getElementById('email').value;
+
+            if(name && cnic && email) {
+                // Fake processing
+                getOtpBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending OTP...';
+                setTimeout(() => {
+                    getOtpBtn.classList.add('hidden'); // Hide Get OTP button
+                    otpSection.classList.remove('hidden'); // Show OTP input
+                    verifyBtn.classList.remove('hidden'); // Show Verify button
+                    alert("OTP Sent! (Use 1234 for testing)");
+                }, 1500);
+            } else {
+                alert("Please fill all fields first!");
+            }
+        });
+
+        // Step 2: Click "Verify & Create Account"
+        verifyBtn.addEventListener('click', () => {
+            const otpValue = document.getElementById('otp-input').value;
+
+            if(otpValue === "1234") {
+                // Success!
+                // Hum User ka naam LocalStorage mein save kar rahe hain taake Feed page par dikha sakein
+                const userName = fullNameInput.value;
+                localStorage.setItem('userName', userName);
+
+                alert("Account Verified Successfully! Redirecting...");
+                window.location.href = "feed.html";
+            } else {
+                alert("Invalid OTP! Please try again.");
+            }
+        });
+    </script>
+</body>
+</html>

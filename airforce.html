@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Air Force - Induction Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden-section { display: none; }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0ea5e9; /* Sky Blue for Air Force */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-sky-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <header class="bg-white shadow-sm p-4 sticky top-0 z-50 border-b border-sky-100">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1d/Pakistan_Air_Force_Logo_%28Official%29.png/250px-Pakistan_Air_Force_Logo_%28Official%29.png" class="h-10 object-contain">
+                <span class="text-xl font-bold text-sky-900">PAF Induction</span>
+            </div>
+            <a href="index.html" class="text-sky-700 hover:underline text-sm font-medium">Exit Portal</a>
+        </div>
+    </header>
+
+    <main class="flex-grow py-8 px-4">
+        <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow-lg border border-sky-100">
+
+            <div id="registration-section">
+                <div class="text-center mb-8">
+                    <h1 class="text-2xl font-bold text-sky-900">Join Air Force</h1>
+                    <p class="text-slate-500 text-sm">Online Registration System</p>
+                </div>
+
+                <form id="paf-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-sky-200 rounded focus:ring-2 focus:ring-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Father's Name</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-sky-200 rounded focus:ring-2 focus:ring-sky-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">CNIC / B-Form</label>
+                            <input type="text" placeholder="00000-0000000-0" required class="w-full px-3 py-2 border border-sky-200 rounded focus:ring-2 focus:ring-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Date of Birth</label>
+                            <input type="date" required class="w-full px-3 py-2 border border-sky-200 rounded focus:ring-2 focus:ring-sky-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Caste / Zaat</label>
+                            <input type="text" placeholder="e.g. Arain, Rajput..." required class="w-full px-3 py-2 border border-sky-200 rounded focus:ring-2 focus:ring-sky-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Religion</label>
+                            <select class="w-full px-3 py-2 border border-sky-200 rounded bg-white">
+                                <option>Islam</option>
+                                <option>Christianity</option>
+                                <option>Hinduism</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Complete Address</label>
+                        <textarea rows="2" placeholder="House #, Street #, Mohalla, City" required class="w-full px-3 py-2 border border-sky-200 rounded focus:ring-2 focus:ring-sky-500 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Educational Qualification</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <input type="text" placeholder="Degree (e.g. FSc)" class="w-full px-3 py-2 border border-sky-200 rounded">
+                            <input type="text" placeholder="Obtained Marks" class="w-full px-3 py-2 border border-sky-200 rounded">
+                            <input type="text" placeholder="Percentage %" class="w-full px-3 py-2 border border-sky-200 rounded">
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 border-t pt-4 border-dashed border-sky-300">
+                        <h3 class="font-semibold text-sky-900">Upload Documents</h3>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Passport Size Photo (Blue Background)</label>
+                            <input type="file" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sky-100 file:text-sky-700 hover:file:bg-sky-200">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">CNIC Front Side</label>
+                                <input type="file" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sky-100 file:text-sky-700 hover:file:bg-sky-200">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">CNIC Back Side</label>
+                                <input type="file" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sky-100 file:text-sky-700 hover:file:bg-sky-200">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-sky-700 text-white py-3 rounded-lg font-bold hover:bg-sky-800 transition shadow-lg mt-4">
+                        Submit & Proceed
+                    </button>
+                </form>
+            </div>
+
+            <div id="timer-section" class="hidden-section text-center py-10">
+                <h2 class="text-2xl font-bold text-sky-900 mb-4">Verifying Credentials</h2>
+                <div class="loader mx-auto mb-6"></div>
+                <p class="text-slate-600 mb-2">Connecting to PAF Servers...</p>
+                <div class="text-4xl font-mono font-bold text-sky-600" id="countdown">01:00</div>
+                <p class="text-xs text-slate-400 mt-4">Please do not close this window.</p>
+            </div>
+
+            <div id="login-section" class="hidden-section text-center py-10">
+                <div class="w-16 h-16 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Registration Verified</h2>
+                <p class="text-slate-600 mb-6">Enter secure PIN to view vacancies.</p>
+                
+                <div class="max-w-xs mx-auto">
+                    <input type="password" id="access-password" placeholder="Enter PIN" class="w-full px-4 py-2 border border-sky-300 rounded mb-4 text-center tracking-widest text-lg focus:ring-2 focus:ring-sky-500 outline-none">
+                    <button id="login-btn" class="w-full bg-sky-700 text-white py-2 rounded font-semibold hover:bg-sky-800">Login</button>
+                    <p id="error-msg" class="text-red-500 text-sm mt-2 hidden">Invalid PIN Code!</p>
+                </div>
+            </div>
+
+            <div id="jobs-dashboard" class="hidden-section">
+                <div class="border-b border-sky-100 pb-4 mb-4 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-sky-900">PAF Careers</h2>
+                        <p class="text-sm text-green-600 font-medium">● Applications Open</p>
+                    </div>
+                    <div class="bg-sky-100 text-sky-800 px-3 py-1 rounded text-sm font-semibold">
+                        Cycle 2402
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    
+                    <div class="border border-sky-100 bg-sky-50/50 rounded-lg p-4 hover:border-sky-500 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">GD Pilot (GDP)</h3>
+                                <p class="text-sm text-slate-500">Branch: General Duty Pilot</p>
+                            </div>
+                            <span class="bg-sky-200 text-sky-900 text-xs px-2 py-1 rounded font-bold">Commissioned</span>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-4 text-sm text-slate-600">
+                            <span>• F.Sc (Pre-Eng) / A-Levels</span>
+                            <span>• Vision: 6/6</span>
+                        </div>
+                        <button onclick="triggerFakeError()" class="mt-3 w-full bg-sky-700 text-white py-1.5 rounded text-sm hover:bg-sky-800">Apply Now</button>
+                    </div>
+
+                    <div class="border border-sky-100 bg-sky-50/50 rounded-lg p-4 hover:border-sky-500 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Aero Trade</h3>
+                                <p class="text-sm text-slate-500">Branch: Engineering / Technician</p>
+                            </div>
+                            <span class="bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded">Airman</span>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-4 text-sm text-slate-600">
+                            <span>• Matric Science (60%)</span>
+                            <span>• Age: 15.5 - 20</span>
+                        </div>
+                        <button onclick="triggerFakeError()" class="mt-3 w-full bg-sky-700 text-white py-1.5 rounded text-sm hover:bg-sky-800">Apply Now</button>
+                    </div>
+
+                    <div class="border border-sky-100 bg-sky-50/50 rounded-lg p-4 hover:border-sky-500 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Provost Trade</h3>
+                                <p class="text-sm text-slate-500">Branch: Security & Ground Combat</p>
+                            </div>
+                            <span class="bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded">Airman</span>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-4 text-sm text-slate-600">
+                            <span>• Matric Science (55%)</span>
+                            <span>• Height: 175 cm (Min)</span>
+                        </div>
+                        <button onclick="triggerFakeError()" class="mt-3 w-full bg-sky-700 text-white py-1.5 rounded text-sm hover:bg-sky-800">Apply Now</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-6 text-slate-400 text-sm bg-white border-t border-sky-100 mt-auto">
+        &copy; 2024 CareerVerse Pakistan. Official PAF Data.
+    </footer>
+
+    <script>
+        const registrationSection = document.getElementById('registration-section');
+        const timerSection = document.getElementById('timer-section');
+        const loginSection = document.getElementById('login-section');
+        const jobsSection = document.getElementById('jobs-dashboard');
+        
+        const pafForm = document.getElementById('paf-form');
+        const countdownEl = document.getElementById('countdown');
+        
+        const loginBtn = document.getElementById('login-btn');
+        const passwordInput = document.getElementById('access-password');
+        const errorMsg = document.getElementById('error-msg');
+
+        // 1. FORM SUBMIT
+        pafForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            registrationSection.classList.add('hidden-section');
+            timerSection.classList.remove('hidden-section');
+            startTimer(60); // 60 Seconds
+        });
+
+        // 2. TIMER
+        function startTimer(duration) {
+            let timer = duration, minutes, seconds;
+            const interval = setInterval(() => {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                countdownEl.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    timerSection.classList.add('hidden-section');
+                    loginSection.classList.remove('hidden-section');
+                }
+            }, 1000);
+        }
+
+        // 3. LOGIN CHECK
+        loginBtn.addEventListener('click', () => {
+            if (passwordInput.value === "8888") {
+                loginSection.classList.add('hidden-section');
+                jobsSection.classList.remove('hidden-section');
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        });
+
+        // 4. FAKE ERROR
+        function triggerFakeError() {
+            alert("⚠ SERVER ERROR: 503 Service Unavailable\n\nThe application system is currently overloaded due to high traffic.\n\nYou are being redirected to the Help Page for manual application details.");
+            window.location.href = "help.html";
+        }
+    </script>
+</body>
+</html>

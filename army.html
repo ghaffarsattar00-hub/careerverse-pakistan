@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Army - Recruitment System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden-section { display: none; }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #14532d; /* Dark Green for Army */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-green-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <header class="bg-white shadow-sm p-4 sticky top-0 z-50 border-b border-green-100">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/03/Pakistan_Inter_Services_%28Emblem%29.png" class="h-10 object-contain">
+                <span class="text-xl font-bold text-green-900">Join Pak Army</span>
+            </div>
+            <a href="index.html" class="text-green-700 hover:underline text-sm font-medium">Exit Portal</a>
+        </div>
+    </header>
+
+    <main class="flex-grow py-8 px-4">
+        <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow-lg border border-green-100">
+
+            <div id="registration-section">
+                <div class="text-center mb-8">
+                    <h1 class="text-2xl font-bold text-green-900">Army Recruitment Center</h1>
+                    <p class="text-slate-500 text-sm">Official Candidate Registration</p>
+                </div>
+
+                <form id="army-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-green-200 rounded focus:ring-2 focus:ring-green-600 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Father's Name</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-green-200 rounded focus:ring-2 focus:ring-green-600 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">CNIC Number</label>
+                            <input type="text" placeholder="00000-0000000-0" required class="w-full px-3 py-2 border border-green-200 rounded focus:ring-2 focus:ring-green-600 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Date of Birth</label>
+                            <input type="date" required class="w-full px-3 py-2 border border-green-200 rounded focus:ring-2 focus:ring-green-600 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Caste / Zaat</label>
+                            <input type="text" placeholder="e.g. Jatt, Awan..." required class="w-full px-3 py-2 border border-green-200 rounded focus:ring-2 focus:ring-green-600 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Religion</label>
+                            <select class="w-full px-3 py-2 border border-green-200 rounded bg-white">
+                                <option>Islam</option>
+                                <option>Christianity</option>
+                                <option>Hinduism</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Permanent Address</label>
+                        <textarea rows="2" placeholder="Village, Post Office, Tehsil, District" required class="w-full px-3 py-2 border border-green-200 rounded focus:ring-2 focus:ring-green-600 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Last Qualification</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <input type="text" placeholder="Degree (e.g. Matric)" class="w-full px-3 py-2 border border-green-200 rounded">
+                            <input type="text" placeholder="Marks Obtained" class="w-full px-3 py-2 border border-green-200 rounded">
+                            <input type="text" placeholder="Division / Grade" class="w-full px-3 py-2 border border-green-200 rounded">
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 border-t pt-4 border-dashed border-green-300">
+                        <h3 class="font-semibold text-green-900">Required Documents</h3>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Candidate Photo (White Background)</label>
+                            <input type="file" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-100 file:text-green-800 hover:file:bg-green-200">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">CNIC Front</label>
+                                <input type="file" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-100 file:text-green-800 hover:file:bg-green-200">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">CNIC Back</label>
+                                <input type="file" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-100 file:text-green-800 hover:file:bg-green-200">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-green-800 text-white py-3 rounded-lg font-bold hover:bg-green-900 transition shadow-lg mt-4">
+                        Register & Verify
+                    </button>
+                </form>
+            </div>
+
+            <div id="timer-section" class="hidden-section text-center py-10">
+                <h2 class="text-2xl font-bold text-green-900 mb-4">Processing Registration</h2>
+                <div class="loader mx-auto mb-6"></div>
+                <p class="text-slate-600 mb-2">Verifying data with GHQ Server...</p>
+                <div class="text-4xl font-mono font-bold text-green-700" id="countdown">01:00</div>
+                <p class="text-xs text-slate-400 mt-4">System is processing your request.</p>
+            </div>
+
+            <div id="login-section" class="hidden-section text-center py-10">
+                <div class="w-16 h-16 bg-green-100 text-green-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Verification Complete</h2>
+                <p class="text-slate-600 mb-6">Enter Password to access Course Details.</p>
+                
+                <div class="max-w-xs mx-auto">
+                    <input type="password" id="access-password" placeholder="Enter Password" class="w-full px-4 py-2 border border-green-300 rounded mb-4 text-center tracking-widest text-lg focus:ring-2 focus:ring-green-500 outline-none">
+                    <button id="login-btn" class="w-full bg-green-800 text-white py-2 rounded font-semibold hover:bg-green-900">Login</button>
+                    <p id="error-msg" class="text-red-500 text-sm mt-2 hidden">Invalid Password!</p>
+                </div>
+            </div>
+
+            <div id="jobs-dashboard" class="hidden-section">
+                <div class="border-b border-green-100 pb-4 mb-4 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-2xl font-bold text-green-900">Active Courses</h2>
+                        <p class="text-sm text-green-600 font-medium">● Registration Open</p>
+                    </div>
+                    <div class="bg-green-100 text-green-800 px-3 py-1 rounded text-sm font-semibold">
+                        Entry 2025
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    
+                    <div class="border border-green-100 bg-green-50/50 rounded-lg p-4 hover:border-green-600 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">PMA Long Course</h3>
+                                <p class="text-sm text-slate-500">Commission: 2nd Lieutenant</p>
+                            </div>
+                            <span class="bg-green-200 text-green-900 text-xs px-2 py-1 rounded font-bold">Officer</span>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-4 text-sm text-slate-600">
+                            <span>• Intermediate (55%)</span>
+                            <span>• Age: 17-22 Years</span>
+                            <span>• Unmarried Male</span>
+                        </div>
+                        <button onclick="triggerFakeError()" class="mt-3 w-full bg-green-800 text-white py-1.5 rounded text-sm hover:bg-green-900">Apply for Initial Test</button>
+                    </div>
+
+                    <div class="border border-green-100 bg-green-50/50 rounded-lg p-4 hover:border-green-600 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Soldier (Sipahi)</h3>
+                                <p class="text-sm text-slate-500">General Duty / Clerk / Cook</p>
+                            </div>
+                            <span class="bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded">Other Rank</span>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-4 text-sm text-slate-600">
+                            <span>• Matric (Any Div)</span>
+                            <span>• Height: 5' 6"</span>
+                            <span>• Age: 17.5 - 23</span>
+                        </div>
+                        <button onclick="triggerFakeError()" class="mt-3 w-full bg-green-800 text-white py-1.5 rounded text-sm hover:bg-green-900">Apply for Initial Test</button>
+                    </div>
+
+                    <div class="border border-green-100 bg-green-50/50 rounded-lg p-4 hover:border-green-600 hover:shadow-md transition cursor-pointer">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Technical Cadet Course (TCC)</h3>
+                                <p class="text-sm text-slate-500">Corps of Engineers / Signals</p>
+                            </div>
+                            <span class="bg-green-200 text-green-900 text-xs px-2 py-1 rounded font-bold">Engineer</span>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-4 text-sm text-slate-600">
+                            <span>• FSc Pre-Engineering</span>
+                            <span>• Min 65% Marks</span>
+                            <span>• Age: 17-21</span>
+                        </div>
+                        <button onclick="triggerFakeError()" class="mt-3 w-full bg-green-800 text-white py-1.5 rounded text-sm hover:bg-green-900">Apply for Initial Test</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-6 text-slate-400 text-sm bg-white border-t border-green-100 mt-auto">
+        &copy; 2024 CareerVerse Pakistan. Official Pakistan Army Data.
+    </footer>
+
+    <script>
+        const registrationSection = document.getElementById('registration-section');
+        const timerSection = document.getElementById('timer-section');
+        const loginSection = document.getElementById('login-section');
+        const jobsSection = document.getElementById('jobs-dashboard');
+        
+        const armyForm = document.getElementById('army-form');
+        const countdownEl = document.getElementById('countdown');
+        
+        const loginBtn = document.getElementById('login-btn');
+        const passwordInput = document.getElementById('access-password');
+        const errorMsg = document.getElementById('error-msg');
+
+        // 1. FORM SUBMIT
+        armyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            registrationSection.classList.add('hidden-section');
+            timerSection.classList.remove('hidden-section');
+            startTimer(60); // 60 Seconds
+        });
+
+        // 2. TIMER
+        function startTimer(duration) {
+            let timer = duration, minutes, seconds;
+            const interval = setInterval(() => {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                countdownEl.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    timerSection.classList.add('hidden-section');
+                    loginSection.classList.remove('hidden-section');
+                }
+            }, 1000);
+        }
+
+        // 3. LOGIN CHECK
+        loginBtn.addEventListener('click', () => {
+            if (passwordInput.value === "8888") {
+                loginSection.classList.add('hidden-section');
+                jobsSection.classList.remove('hidden-section');
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        });
+
+        // 4. FAKE ERROR
+        function triggerFakeError() {
+            alert("⚠ SERVER ERROR: 503 Service Unavailable\n\nThe application system is currently overloaded due to high traffic.\n\nYou are being redirected to the Help Page for manual application details.");
+            window.location.href = "help.html";
+        }
+    </script>
+</body>
+</html>
